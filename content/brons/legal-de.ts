@@ -23,7 +23,7 @@ const legal: BronsLegal = {
         "Wir verkaufen diese Daten nicht. Wir verwenden keine identifizierbaren Daten, um allgemeine Modelle zu trainieren. Mit Zustimmung der Werkstatt können wir anonymisierte, aggregierte Daten nutzen, um die Erkennung von Werkstattsprache zu verbessern und Qualität zu messen. Anonymisierte Daten enthalten niemals Namen, Stimmen, Kennzeichen, Fahrgestellnummern oder andere identifizierende Merkmale.",
       ] },
       share: { items: [
-        "Dienstleister, die Daten in unserem Auftrag hosten oder verarbeiten: Cloud-Hosting in der EU und den USA, Sprach- und Sprachmodellanbieter unter Verträgen, die ein Training mit Ihren Daten untersagen, E-Mail- und Terminplanungstools, Analyse- und Supportsoftware. Jeder ist an einen Auftragsverarbeitungsvertrag gebunden.",
+        "Dienstleister, die Daten in unserem Auftrag hosten oder verarbeiten: Cloud-Hosting in der EU und den USA, Sprach- und Sprachmodellanbieter unter Verträgen, die ein Training mit Ihren Daten untersagen, E-Mail- und Terminplanungstools, Analyse- und Supportsoftware. Jeder ist an einen Auftragsverarbeitungsvertrag gebunden. Nachrichten, die Sie über das Kontaktformular auf unserer Website senden, werden von Web3Forms an uns weitergeleitet, einem Formulardienst, der sie außerhalb der EU verarbeitet, unter anderem in den USA.",
         "Unsere Kunden: Sprachnotizen, Transkripte und Reparaturberichte sind für die Werkstatt sichtbar, für die sie aufgenommen wurden, und Reparaturberichte werden auf Weisung der Werkstatt in die von ihr gewählten Systeme exportiert.",
         null,
         null,

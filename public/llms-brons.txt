@@ -12,6 +12,7 @@
 - [About](https://www.brons.ai/about): why Brons exists and who founded it
 - [Safety and compliance](https://www.brons.ai/safety-compliance): nothing invented, human review, audit trail, privacy on the workshop floor, data handling
 - [Book a demo](https://www.brons.ai/demo)
+- [Contact](https://www.brons.ai/contact): a form that reaches the founder
 
 ## Optional
 

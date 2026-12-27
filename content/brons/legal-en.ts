@@ -23,7 +23,7 @@ const legal: BronsLegal = {
         "We do not sell this data. We do not use identifiable data to train general-purpose models. Where a Workshop agrees, we may use de-identified, aggregated data to improve the recognition of workshop vocabulary and measure quality. De-identified data never contains names, voices, license plates, VINs or other identifiers.",
       ] },
       share: { items: [
-        "Service providers that host or process data on our behalf: cloud hosting in the EU and US, speech and language model providers under contracts that prohibit training on your data, email and scheduling tools, analytics and customer support software. Each is bound by a data processing agreement.",
+        "Service providers that host or process data on our behalf: cloud hosting in the EU and US, speech and language model providers under contracts that prohibit training on your data, email and scheduling tools, analytics and customer support software. Each is bound by a data processing agreement. Messages sent through the contact form on our website are forwarded to us by Web3Forms, a form service that processes them outside the EU, including in the United States.",
         "Our customers: voice notes, transcripts and repair stories are visible to the Workshop they were recorded for, and repair stories are exported to the systems the Workshop chooses, on its instruction.",
         null,
         null,

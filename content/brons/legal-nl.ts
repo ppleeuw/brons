@@ -23,7 +23,7 @@ const legal: BronsLegal = {
         "We verkopen deze gegevens niet. We gebruiken geen herleidbare gegevens om algemene modellen te trainen. Als een Werkplaats daarmee instemt, kunnen we geanonimiseerde, geaggregeerde gegevens gebruiken om de herkenning van werkplaatstaal te verbeteren en kwaliteit te meten. Geanonimiseerde gegevens bevatten nooit namen, stemmen, kentekens, chassisnummers of andere identificerende kenmerken.",
       ] },
       share: { items: [
-        "Dienstverleners die namens ons gegevens hosten of verwerken: cloudhosting in de EU en VS, spraak- en taalmodelleveranciers onder contracten die trainen op uw gegevens verbieden, e-mail- en planningstools, analyse- en supportsoftware. Elk is gebonden aan een verwerkersovereenkomst.",
+        "Dienstverleners die namens ons gegevens hosten of verwerken: cloudhosting in de EU en VS, spraak- en taalmodelleveranciers onder contracten die trainen op uw gegevens verbieden, e-mail- en planningstools, analyse- en supportsoftware. Elk is gebonden aan een verwerkersovereenkomst. Berichten die u via het contactformulier op onze website verstuurt, worden naar ons doorgestuurd door Web3Forms, een formulierdienst die ze buiten de EU verwerkt, onder meer in de Verenigde Staten.",
         "Onze klanten: spraaknotities, transcripten en reparatieverhalen zijn zichtbaar voor de Werkplaats waarvoor ze zijn opgenomen, en reparatieverhalen worden op instructie van de Werkplaats geëxporteerd naar de systemen die zij kiest.",
         null,
         null,
