@@ -4,6 +4,8 @@
 const NEKAF = { key: 'nekaf', name: 'Nekaf', domain: 'www.nekaf.ai', primary: '#006838', dark: '#05351d', accent: '#4faf62', palette: {} };
 const BRONS = {
   key: 'brons', name: 'Brons', domain: 'www.brons.ai', primary: '#5754ff', dark: '#0a0a0b', accent: '#7370ff',
+  /* Brons has its own proposition (content/brons); the manifest and llms.txt of the export follow it */
+  description: 'The voice agent for the service bay: the technician talks, the warranty claim is written.',
   /* every green of the design system and its shades, mapped to a blue of the same depth */
   palette: {
     '#006838': '#5754ff', // green-500: buttons, links, icons, logo

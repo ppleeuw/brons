@@ -4,8 +4,9 @@ Marketing site for Nekaf (AI voice agents for the automotive aftermarket: indepe
 and tire centers) in English, Dutch and German. Built with Next.js 16 (App Router), React and TypeScript and exported as
 **static HTML**: there is no server runtime, no API and no database. Any static host can serve the `out/` folder.
 
-The same code also builds the Brons site (blue palette, Brons name, www.brons.ai) through a build-time brand switch; see
-"Two brands, one codebase" below.
+The same code also builds the Brons site (www.brons.ai) through a build-time brand switch. Brons shares the design system
+and the page shell, in a blue palette, but has its own proposition, copy and pages: a voice agent for the service bay that
+turns what a technician says into a warranty claim. See "Two brands, one codebase" below.
 
 Live: https://www.nekaf.ai (GitHub Pages, deployed automatically from `main`).
 
@@ -58,6 +59,20 @@ The source, stylesheet and committed assets are Nekaf (green). Brons (blue) is d
   `NEXT_PUBLIC_BRAND=brons` and a Brons build served locally, `public/og-brons`. Both folders are committed; the export keeps
   only the one that belongs to the brand being built.
 - The animated wheel reads its colours from the stylesheet tokens, so it follows the palette without code changes.
+- Brons has its own content and pages. `lib/brand.ts` exports `IS_BRONS`; when it is set, the route in
+  `app/[[...slug]]/page.tsx` and `app/sitemap.ts` use `components/brons/route.tsx` instead of the Nekaf page list. The
+  Brons site has eight pages per language: home, `/product` (how it works), `/about`, `/demo`, `/privacy`, `/terms`,
+  `/safety-compliance` and `/cookies`. Copy lives in `content/brons/{en,nl,de}.ts` (typed by `content/brons/types.ts`),
+  the legal texts in `content/brons/legal-{en,nl,de}.ts` as patches over the shared documents in `content/legal.ts`
+  (a `null` entry keeps the shared section), the pages in `components/brons/Pages.tsx` and the product illustrations in
+  `components/brons/Visuals.tsx`. Their styles are the `bw-*` rules at the end of `app/styles/brons.css`, which is
+  inlined for Brons only; new Brons components should use those or utility classes that existing components already use,
+  because the stylesheet is not recompiled at build time.
+- The Brons site shows no customer names, logos, quotes, stories or certification badges, and names one founder. The
+  export removes the media that only the Nekaf pages use (customer logos, portraits, story photos, integration icons,
+  badges, demo call recordings), and `public/llms-brons.txt` replaces `llms.txt`.
+- The Brons copy names Brons directly. Shared constants (e-mail addresses, the agent label in the hero bubbles) still carry
+  the default name and are renamed by the export. The "Placeholders" section below applies to the Nekaf site.
 - Hosting: one GitHub repository per domain, both with the same code. `ppleeuw/nekaf` deploys www.nekaf.ai and
   `ppleeuw/brons` deploys www.brons.ai; the only difference is the repository variables above. Push the same commits to
   both remotes (`git push origin main && git push brons main`).

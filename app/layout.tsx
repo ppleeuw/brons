@@ -7,10 +7,15 @@ import "./styles/site.css";
 import "./styles/extra.css";
 import "./styles/mockups.css";
 
+const BRAND = process.env.NEXT_PUBLIC_BRAND || "nekaf";
+const DEFAULTS = BRAND === "brons"
+  ? { title: "Voice agent for warranty claims in the service bay | Brons", description: "Brons captures what technicians say while they repair a car and writes the warranty repair story: complaint, cause and correction, checked against what the manufacturer asks for." }
+  : { title: "AI voice agents for garages and dealerships | Nekaf", description: "AI voice agents for garages, dealerships, body shops and tire centers that answer questions, book service appointments and handle routine requests, 24/7." };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "AI voice agents for garages and dealerships | Nekaf",
-  description: "AI voice agents for garages, dealerships, body shops and tire centers that answer questions, book service appointments and handle routine requests, 24/7.",
+  title: DEFAULTS.title,
+  description: DEFAULTS.description,
   icons: { icon: [{ url: `${BASE}/favicon.ico`, sizes: "32x32" }, { url: `${BASE}/icon.svg`, type: "image/svg+xml" }], apple: `${BASE}/apple-icon.png` },
   manifest: `${BASE}/site.webmanifest`,
   robots: { index: true, follow: true, "max-image-preview": "large" },
@@ -20,7 +25,6 @@ export const viewport = { themeColor: "#006838" };
 
 /* The Brons brand gets its own theme layer (app/styles/brons.css), inlined at build time so it paints with the page.
    Font URLs in it point at public/fonts and are rewritten to the served path here. */
-const BRAND = process.env.NEXT_PUBLIC_BRAND || "nekaf";
 const BRAND_CSS = BRAND === "brons" ? readFileSync(join(process.cwd(), "app/styles/brons.css"), "utf8").replace(/url\(\.\.\/\.\.\/public\/fonts\//g, `url(${BASE}/fonts/`) : "";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

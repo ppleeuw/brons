@@ -72,10 +72,19 @@ if (brand.key !== NEKAF.key) {
   console.log("brand", brand.name, "applied to", touched, "files");
 }
 for (const e of fs.readdirSync("out")) if (/^og-/.test(e)) fs.rmSync(path.join("out", e), { recursive: true, force: true });
-/* each brand ships only its own photo and clip set: Brons uses assets-brons and media-brons, Nekaf the originals */
+/* a brand with its own proposition ships its own llms.txt (public/llms-<brand>.txt) and manifest description */
+const llms = path.join("out", `llms-${brand.key}.txt`);
+if (brand.key !== NEKAF.key && fs.existsSync(llms)) fs.copyFileSync(llms, path.join("out", "llms.txt"));
+for (const e of fs.readdirSync("out")) if (/^llms-.+\.txt$/.test(e)) fs.rmSync(path.join("out", e), { force: true });
+if (brand.description) { const mf = path.join("out", "site.webmanifest"); const m = JSON.parse(fs.readFileSync(mf, "utf8")); m.description = brand.description; fs.writeFileSync(mf, JSON.stringify(m, null, 2) + "\n"); }
+/* each brand ships only its own photo and clip set: Brons uses assets-brons and media-brons, Nekaf the originals.
+   Brons shows no customers, so the customer logos, portraits and story photos stay out of its export, as do the
+   caller clips, the bento photos and the portrait of the Nekaf co-founder its pages no longer use. */
+const rmMatching = (dir, re) => { const d = path.join("out", dir); if (fs.existsSync(d)) for (const e of fs.readdirSync(d)) if (re.test(e)) fs.rmSync(path.join(d, e), { recursive: true, force: true }); };
 const drop = brand.key === NEKAF.key
   ? ["assets-brons", "media-brons"]
-  : ["media", "assets/gen", ...["frontdesk", "workshop", "lift", "tireshop", "team", "dealer", "bodyshop"].map((k) => `assets/img-${k}.webp`)];
+  : ["media", "media-brons", "assets/gen", "assets/img-thomas.webp", ...["frontdesk", "workshop", "lift", "tireshop", "team", "dealer", "bodyshop"].map((k) => `assets/img-${k}.webp`)];
 for (const p of drop) fs.rmSync(path.join("out", p), { recursive: true, force: true });
+if (brand.key !== NEKAF.key) { rmMatching("assets", /^(logo-(?!mark)|int-|badge-|demo-call-)/); rmMatching("assets-brons", /^bento-/); rmMatching("assets-brons/gen", /^(person-|story-|done-)/); }
 if (process.env.CUSTOM_DOMAIN) fs.writeFileSync(path.join("out", "CNAME"), process.env.CUSTOM_DOMAIN.trim() + "\n");
 if (brand.key !== NEKAF.key) require("./favicon").writeFavicons("out", brand.primary).then(() => console.log("favicons", brand.name));

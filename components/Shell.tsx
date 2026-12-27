@@ -7,7 +7,7 @@ import Consent from "./Consent";
 import type { Site } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
-export default function Shell({ children, site, lang, path, navVariant = "default", theme = "theme-base" }: { children: React.ReactNode; site: Site; lang: Lang; path: string; navVariant?: "default" | "transparent"; theme?: string }) {
+export default function Shell({ children, site, lang, path, navVariant = "default", theme = "theme-base" }: { children: React.ReactNode; site: Pick<Site, "ui" | "meta">; lang: Lang; path: string; navVariant?: "default" | "transparent"; theme?: string }) {
   return (
     <div className={theme + " flex min-h-screen flex-col bg-white theme-tech:bg-black theme-product:bg-gray-100 theme-platform:bg-gray-200"}>
       <a

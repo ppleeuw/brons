@@ -191,10 +191,16 @@ export default function Nav({ variant = "default", site, lang, path }: { variant
               <Logo className="h-9 xl:h-10" />
             </a>
             <ul className="relative hidden grow flex-col items-center justify-center gap-1 xl:flex xl:flex-row">
-              {menuItem("product")}
-              {menuItem("specialties")}
-              <li className="text-body-sm"><a className={NAV_LINK} href={H("/customers")}>{n.customers}</a></li>
-              {menuItem("company")}
+              {n.links ? n.links.map((l) => (
+                <li key={l.href} className="text-body-sm"><a className={NAV_LINK} href={H(l.href)}>{l.label}</a></li>
+              )) : (
+                <>
+                  {menuItem("product")}
+                  {menuItem("specialties")}
+                  <li className="text-body-sm"><a className={NAV_LINK} href={H("/customers")}>{n.customers}</a></li>
+                  {menuItem("company")}
+                </>
+              )}
             </ul>
             <div className="absolute right-0 left-0 z-40 flex items-center justify-between xl:hidden!">
               <a aria-label="Homepage" className="block focus-text text-green-500 outline-hidden transition-[color] active:text-green-300 xl:mt-0 theme-tech:text-white" href={H("/")}>
@@ -223,11 +229,17 @@ export default function Nav({ variant = "default", site, lang, path }: { variant
                     </div>
                   ) : (
                     <ul className="flex flex-col gap-1 bg-white theme-tech:bg-black theme-product:bg-gray-100 theme-platform:bg-gray-200 opacity-1 mobile-menu-enter">
-                      {(["product", "specialties"] as MenuKey[]).map((k) => (
-                        <li key={k}><button className={MOBILE_ITEM} type="button" onClick={() => setMobileSub(k)}>{labels[k]}<Chevron className="h-4 w-4 -rotate-90" /></button></li>
-                      ))}
-                      <li><a className={MOBILE_ITEM} href={H("/customers")} tabIndex={0}>{n.customers}</a></li>
-                      <li><button className={MOBILE_ITEM} type="button" onClick={() => setMobileSub("company")}>{labels.company}<Chevron className="h-4 w-4 -rotate-90" /></button></li>
+                      {n.links ? n.links.map((l) => (
+                        <li key={l.href}><a className={MOBILE_ITEM} href={H(l.href)} tabIndex={0} onClick={() => setMobileOpen(false)}>{l.label}</a></li>
+                      )) : (
+                        <>
+                          {(["product", "specialties"] as MenuKey[]).map((k) => (
+                            <li key={k}><button className={MOBILE_ITEM} type="button" onClick={() => setMobileSub(k)}>{labels[k]}<Chevron className="h-4 w-4 -rotate-90" /></button></li>
+                          ))}
+                          <li><a className={MOBILE_ITEM} href={H("/customers")} tabIndex={0}>{n.customers}</a></li>
+                          <li><button className={MOBILE_ITEM} type="button" onClick={() => setMobileSub("company")}>{labels.company}<Chevron className="h-4 w-4 -rotate-90" /></button></li>
+                        </>
+                      )}
                       <li className="flex gap-2 px-1 py-4">
                         {LOCALES.map((l) => (
                           <a key={l} className={"rounded-full border border-primary px-4 py-2 text-label-md " + (l === lang ? "bg-green-800 text-white" : "text-primary")} href={lhref(l, path)}>{l.toUpperCase()}</a>

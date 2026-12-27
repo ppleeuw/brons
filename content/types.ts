@@ -76,6 +76,8 @@ export type Site = {
       productGroups: { label: string; items: { label: string; text: string; href: string }[] }[];
       specialtyItems: { label: string; text: string; href: string }[];
       companyItems: { label: string; text: string; href: string }[];
+      /** When set, the navigation shows these links in a row instead of the product, specialty and company menus. */
+      links?: Link[];
       language: string; menu: string; close: string;
     };
     footer: { groups: { title: string; items: Link[] }[]; legal: Link[]; copyright: string; tagline: string };

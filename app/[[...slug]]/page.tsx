@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, splitPath, type Lang } from "@/lib/i18n";
-import { getSite } from "@/lib/content";
+import { getBronsSite, getSite } from "@/lib/content";
+import { IS_BRONS } from "@/lib/brand";
+import { BRONS_PATHS, bronsJsonLd, bronsMeta, renderBrons } from "@/components/brons/route";
 import { BASE as BASE_PATH, SITE_URL } from "@/lib/base";
 import { FAQS } from "@/content/faqs";
 import { existsSync } from "fs";
@@ -15,6 +17,8 @@ const STATIC = ["", "product", "product/console", "product/ask-nekaf", "product/
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
+  /* Brons has its own, smaller set of pages (components/brons) */
+  if (IS_BRONS) return LOCALES.flatMap((lang) => BRONS_PATHS.map((p) => ({ slug: [...(lang === "en" ? [] : [lang]), ...p.split("/").filter(Boolean)] })));
   const out: Params[] = [];
   for (const lang of LOCALES) {
     const site = getSite(lang);
@@ -57,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const { lang, path, site } = resolve(slug);
   const seg = path.split("/").filter(Boolean);
-  const m = metaFor(path, lang, site);
+  const m = IS_BRONS ? bronsMeta(path, getBronsSite(lang as Lang)) : metaFor(path, lang, site);
   const languages: Record<string, string> = {};
   for (const l of LOCALES) languages[l] = `${SITE_URL}${l === "en" ? path || "/" : `/${l}${path === "/" ? "" : path}`}`;
   languages["x-default"] = languages.en;
@@ -107,6 +111,12 @@ function jsonLd(path: string, lang: string, site: ReturnType<typeof getSite>) {
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const { lang, path, site } = resolve(slug);
+  if (IS_BRONS) {
+    const bsite = getBronsSite(lang as Lang);
+    const bpage = renderBrons({ site: bsite, lang: lang as Lang, path });
+    if (!bpage) notFound();
+    return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bronsJsonLd(path, lang, bsite) }} />{bpage}</>;
+  }
   const ctx = { site, lang: lang as Lang, path };
   const seg = path.split("/").filter(Boolean);
   const ld = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(path, lang, site) }} />;

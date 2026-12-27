@@ -4,7 +4,7 @@ import { href as lhref, type Lang } from "@/lib/i18n";
 
 const LINK = "cursor-pointer focus-text text-label-md text-secondary transition-colors hover:text-brand-primary active:text-primary";
 
-export default function Footer({ site, lang, path }: { site: Site; lang: Lang; path: string }) {
+export default function Footer({ site, lang, path }: { site: Pick<Site, "ui" | "meta">; lang: Lang; path: string }) {
   const f = site.ui.footer;
   const H = (p: string) => lhref(lang, p);
   return (

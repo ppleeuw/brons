@@ -4,6 +4,8 @@ import { getSite } from "@/lib/content";
 import { ARTICLES } from "@/components/site/Pages";
 
 import { SITE_URL } from "@/lib/base";
+import { IS_BRONS } from "@/lib/brand";
+import { BRONS_SITEMAP } from "@/components/brons/route";
 export const BASE = SITE_URL;
 const STATIC = ["", "product", "product/console", "product/ask-nekaf", "product/agents", "product/integrations", "pricing", "specialties", "customers", "about", "resources", "careers", "safety-compliance", "cookies"];
 
@@ -14,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const lang of LOCALES) {
     const site = getSite(lang);
     const prefix = lang === "en" ? "" : `/${lang}`;
-    const paths = [
+    const paths = IS_BRONS ? BRONS_SITEMAP : [
       ...STATIC,
       ...site.specialties.pages.map((p) => "specialties/" + p.slug),
       ...site.customers.stories.map((s) => "customers/" + s.slug),

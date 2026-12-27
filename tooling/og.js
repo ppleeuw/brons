@@ -1,4 +1,5 @@
-// Social preview images (1200x630). Home: the demo player block captured from the exported site. Other pages: a card with the page title.
+// Social preview images (1200x630). Home: the demo player block captured from the exported site, or a title card when the
+// home page has no demo player (Brons). Other pages: a card with the page title.
 // Run from the project root after a build of the brand you want, with the export served locally
 // (node tooling/serve-out.js out "" 3300, or with a base path): ORIGIN=http://localhost:3300 node tooling/og.js
 // The default brand writes public/og; another brand (NEXT_PUBLIC_BRAND=brons) writes public/og-brons, which post-export.js
@@ -31,11 +32,14 @@ const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileType
 (async () => {
   const b = await chromium.launch();
   // 1. home: the demo player block
+  const cardHome = new Set();
   const page = await b.newPage({ viewport: { width: 1500, height: 900 }, deviceScaleFactor: 2 });
   for (const lang of ['en', 'nl', 'de']) {
     await page.goto(`${ORIGIN}/${lang === 'en' ? '' : lang + '/'}`, { waitUntil: 'load' }); await page.waitForTimeout(800);
     await page.addStyleTag({ content: `body, #demo, #demo > div { background: ${brand.dark} !important; }` });
-    const el = page.locator('#demo .bg-green-800').first(); await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+    const el = page.locator('#demo .bg-green-800').first();
+    if (!(await el.count())) { cardHome.add(lang); continue; }
+    await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
     const shot = await el.screenshot({ type: 'png' }); const meta = await sharp(shot).metadata();
     const w = 1120, h = Math.round((meta.height / meta.width) * w); const resized = await sharp(shot).resize(w, h).png().toBuffer();
     await sharp({ create: { width: 1200, height: 630, channels: 3, background: brand.dark } }).composite([{ input: await sharp(resized).extract({ left: 0, top: 0, width: w, height: Math.min(h, 630) }).toBuffer(), left: 40, top: Math.max(0, Math.round((630 - h) / 2)) }]).png().toFile(path.join(OUT, `${lang}.png`));
@@ -48,14 +52,14 @@ const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileType
   for (const f of files) {
     const rel = path.relative(path.join(ROOT, 'out'), path.dirname(f)).split(path.sep).join('/');
     const parts = rel.split('/').filter(Boolean); let lang = 'en'; if (['nl', 'de'].includes(parts[0])) lang = parts.shift();
-    const key = parts.length ? parts.join('/') : 'home'; if (key === 'home') continue;
+    const key = parts.length ? parts.join('/') : 'home'; if (key === 'home' && !cardHome.has(lang)) continue;
     const html = fs.readFileSync(f, 'utf8');
     const title = (html.match(/<title>([^<]*)<\/title>/) || [, ''])[1].replace(new RegExp('\\s*\\|\\s*' + brand.name + '\\s*$'), '').trim();
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1].replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
     const dir = path.join(OUT, lang, path.dirname(key)); fs.mkdirSync(dir, { recursive: true });
     const tmp = path.join(OUT, `_${lang}-${key.replace(/\//g, '-')}.html`); fs.writeFileSync(tmp, card(title, desc, brand.domain));
     await cardPage.goto('file:///' + tmp.split(path.sep).join('/'), { waitUntil: 'load' }); await cardPage.evaluate(() => document.fonts.ready);
-    await cardPage.screenshot({ path: path.join(OUT, lang, key + '.png'), type: 'png' }); fs.unlinkSync(tmp); n++;
+    await cardPage.screenshot({ path: key === 'home' ? path.join(OUT, lang + '.png') : path.join(OUT, lang, key + '.png'), type: 'png' }); fs.unlinkSync(tmp); n++;
   }
   console.log('og cards', n, 'for', brand.name);
   await b.close();

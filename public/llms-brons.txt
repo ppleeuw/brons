@@ -1,0 +1,21 @@
+# Brons
+
+> Brons is the voice agent for the service bay of car dealerships. A technician talks while repairing the car and Brons writes the warranty repair story the manufacturer asks for: complaint, cause and correction. Brons asks back when a required detail is missing, such as the mileage or the test that proves the cause, and the dealership's warranty administrator reviews and submits the claim. Brons records only when the technician starts a note. Based in Amsterdam. Site in English, Dutch and German.
+
+## Product
+
+- [Home](https://www.brons.ai/): the proposition, an example of a spoken note turned into a repair story, who it is for
+- [How it works](https://www.brons.ai/product): capture in the bay, the repair story, the check on what is missing, review by the warranty administrator, the repair history, frequently asked questions
+
+## Company
+
+- [About](https://www.brons.ai/about): why Brons exists and who founded it
+- [Safety and compliance](https://www.brons.ai/safety-compliance): nothing invented, human review, audit trail, privacy on the workshop floor, data handling
+- [Book a demo](https://www.brons.ai/demo)
+
+## Optional
+
+- [Privacy policy](https://www.brons.ai/privacy)
+- [Terms and conditions](https://www.brons.ai/terms)
+- [Dutch site](https://www.brons.ai/nl)
+- [German site](https://www.brons.ai/de)

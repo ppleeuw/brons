@@ -33,7 +33,7 @@ export default function DemoBooking({ d, logos, lang }: { d: Site["demo"]; logos
                 ))}
               </ul>
             </div>
-            <div>
+            {logos.length > 0 && <div>
               <p className="mb-6 block text-body-md text-gray-400">{d.trustedTitle}</p>
               <ul className="flex flex-wrap items-center gap-8 pr-10">
                 {logos.map((l) => (
@@ -42,7 +42,7 @@ export default function DemoBooking({ d, logos, lang }: { d: Site["demo"]; logos
                   </li>
                 ))}
               </ul>
-            </div>
+            </div>}
           </div>
           <div className="col-span-12 rounded-3xl bg-white px-4 py-8 md:px-10 xl:col-span-7 xl:py-10">
             <div className="flex flex-col gap-2 text-center">
