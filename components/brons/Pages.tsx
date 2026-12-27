@@ -15,6 +15,10 @@ import { CTABlock, CenterHero, FaqSection, PageHero, ValuesSection } from "@/com
 import { BTN_OUTLINE, CenterHead, FeatureItem, LeftHead, SM, Section } from "@/components/tpl/ui";
 import { Icon } from "@/components/tpl/Icons";
 import { CheckVisual, ClaimView, ReviewVisual, SearchVisual, SpokenView, VoiceVisual } from "./Visuals";
+import { ContactForm, SignInForm } from "./Forms";
+import { CONTACT_LIVE } from "@/content/brons/contact";
+import { Logo } from "@/components/Logo";
+import { CONTAINER, SECTION } from "@/components/tpl/ui";
 
 export type BronsCtx = { site: BronsSite; lang: Lang; path: string };
 
@@ -216,6 +220,61 @@ export function BronsDemo({ site, lang, path }: BronsCtx) {
   return (
     <Shell site={site} lang={lang} path={path} theme="theme-product">
       <DemoBooking d={site.demo} logos={[]} lang={lang} />
+    </Shell>
+  );
+}
+
+/* ---------- Sign in and contact ---------- */
+/** Placeholder for the product sign-in. The form sends nothing (components/brons/Forms.tsx). */
+export function BronsSignIn({ site, lang, path }: BronsCtx) {
+  const t = site.signin;
+  return (
+    <Shell site={site} lang={lang} path={path} theme="theme-product">
+      <section className={SECTION + " pb-12 md:py-16 xl:py-18"} style={{ zIndex: 1 }}>
+        <div className={CONTAINER}>
+          <div className="bw-auth">
+            <div className="bw-auth-logo"><Logo className="h-8" /></div>
+            <h1>{t.title}</h1>
+            <p className="bw-form-lede">{t.lede}</p>
+            <SignInForm t={t} helpHref={lhref(lang, t.help.link.href)} forgotHref={CONTACT_LIVE ? lhref(lang, "/contact") : undefined} />
+          </div>
+        </div>
+      </section>
+    </Shell>
+  );
+}
+
+export function BronsContact({ site, lang, path }: BronsCtx) {
+  const c = site.contact;
+  return (
+    <Shell site={site} lang={lang} path={path} theme="theme-product">
+      <section className={SECTION + " pb-12 md:py-16 xl:py-18"} style={{ zIndex: 1 }}>
+        <div className={CONTAINER}>
+          <div className="grid grid-cols-12 gap-grid-gutter">
+            <div className="col-span-12 flex flex-col gap-10 pb-10 md:col-span-10 md:col-start-2 xl:col-span-5 xl:col-start-1 xl:pt-4 xl:pb-0">
+              <div>
+                <h1 className="mb-7 text-headline-md text-primary md:mb-4 xl:mb-8 xl:max-w-117.5">{c.title}</h1>
+                <p className="mb-6 block text-body-md text-gray-400 xl:max-w-105">{c.lede}</p>
+                <ul className="flex flex-col gap-2 xl:max-w-105 xl:gap-4">
+                  {c.points.map((p) => (
+                    <li key={p.text}>
+                      <span className="flex gap-2 text-body-sm text-black py-0 md:py-0 xl:py-0">
+                        <Icon name={p.icon} className="mt-icon-body-s h-5 w-5 shrink-0" />
+                        {p.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="bw-form-note">{c.demo.text} <a href={lhref(lang, c.demo.link.href)}>{c.demo.link.label}</a></p>
+            </div>
+            <div className="col-span-12 rounded-3xl bg-white px-4 py-8 md:px-10 xl:col-span-7 xl:py-10">
+              <h2 className="mb-6 text-headline-sm text-primary">{c.form.title}</h2>
+              <ContactForm t={c.form} lang={lang} privacyHref={lhref(lang, c.form.privacy.link.href)} />
+            </div>
+          </div>
+        </div>
+      </section>
     </Shell>
   );
 }

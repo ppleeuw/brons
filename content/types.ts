@@ -78,9 +78,12 @@ export type Site = {
       companyItems: { label: string; text: string; href: string }[];
       /** When set, the navigation shows these links in a row instead of the product, specialty and company menus. */
       links?: Link[];
+      /** When set, "Sign in" opens this page of the site instead of the external app address. */
+      signInHref?: string;
       language: string; menu: string; close: string;
     };
-    footer: { groups: { title: string; items: Link[] }[]; legal: Link[]; copyright: string; tagline: string };
+    /** social: false hides the LinkedIn and e-mail icons. */
+    footer: { groups: { title: string; items: Link[] }[]; legal: Link[]; copyright: string; tagline: string; social?: boolean };
     consent: { text: string; accept: string; decline: string; policy: string };
     common: { bookDemo: string; callDemo: string; demoNote: string; learnMore: string; readStory: string; readMore: string; discoverMore: string; fullStory: string; getStarted: string; contactSales: string; mostPopular: string; perMonth: string; playVideo: string; pauseVideo: string; customerStories: string; allSpecialties: string; openRoles: string; search: string; skip: string; bannerText?: string };
   };

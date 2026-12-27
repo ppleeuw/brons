@@ -3,12 +3,15 @@
 import type { ReactElement } from "react";
 import type { BronsSite } from "@/content/brons/types";
 import { SITE_URL } from "@/lib/base";
-import { BronsAbout, BronsDemo, BronsHome, BronsLegalPage, BronsProduct, type BronsCtx } from "./Pages";
+import { CONTACT_LIVE } from "@/content/brons/contact";
+import { BronsAbout, BronsContact, BronsDemo, BronsHome, BronsLegalPage, BronsProduct, BronsSignIn, type BronsCtx } from "./Pages";
 
 /** Every page of the Brons site, without the language prefix. */
-export const BRONS_PATHS = ["", "product", "about", "demo", "privacy", "terms", "safety-compliance", "cookies"];
+export const BRONS_PATHS = ["", "product", "about", "demo", "privacy", "terms", "safety-compliance", "cookies", "sign-in", ...(CONTACT_LIVE ? ["contact"] : [])];
+/** Pages that search engines should not list. */
+export const BRONS_NOINDEX = ["/sign-in"];
 /** The pages listed in the sitemap (the booking page and the contract documents are left out, as on the Nekaf site). */
-export const BRONS_SITEMAP = ["", "product", "about", "safety-compliance", "cookies"];
+export const BRONS_SITEMAP = ["", "product", "about", ...(CONTACT_LIVE ? ["contact"] : []), "safety-compliance", "cookies"];
 
 export function bronsMeta(path: string, site: BronsSite): { title: string; description: string } {
   const sfx = site.meta.titleSuffix;
@@ -17,6 +20,8 @@ export function bronsMeta(path: string, site: BronsSite): { title: string; descr
     "/product": site.product.meta,
     "/about": site.about.meta,
     "/demo": site.demo.meta,
+    "/sign-in": site.signin.meta,
+    "/contact": site.contact.meta,
     "/privacy": { title: site.legal.privacy.title + sfx, description: site.meta.description },
     "/terms": { title: site.legal.terms.title + sfx, description: site.meta.description },
     "/safety-compliance": { title: site.legal.safety.title + sfx, description: site.legal.safety.description || site.meta.description },
@@ -31,6 +36,8 @@ export function renderBrons(ctx: BronsCtx): ReactElement | null {
     case "/product": return <BronsProduct {...ctx} />;
     case "/about": return <BronsAbout {...ctx} />;
     case "/demo": return <BronsDemo {...ctx} />;
+    case "/sign-in": return <BronsSignIn {...ctx} />;
+    case "/contact": return CONTACT_LIVE ? <BronsContact {...ctx} /> : null;
     case "/privacy": return <BronsLegalPage {...ctx} doc="privacy" />;
     case "/terms": return <BronsLegalPage {...ctx} doc="terms" />;
     case "/safety-compliance": return <BronsLegalPage {...ctx} doc="safety" />;
@@ -46,7 +53,7 @@ export function bronsJsonLd(path: string, lang: string, site: BronsSite): string
   const meta = bronsMeta(path, site);
   const pageUrl = `${BASE}${prefix}${path === "/" ? "/" : path}`;
   const founders = site.about.founders.people.map((f) => ({ "@type": "Person", "@id": `${BASE}/about#${f.name.toLowerCase().replace(/\s+/g, "-")}`, name: f.name, jobTitle: f.role, description: f.text, image: new URL(BASE).origin + f.image, worksFor: { "@id": `${BASE}/#org` }, url: `${BASE}${prefix}/about` }));
-  const org = { "@type": "Organization", "@id": `${BASE}/#org`, name: site.meta.name, url: BASE, logo: `${BASE}/og/${lang}.png`, sameAs: [site.meta.linkedin], description: site.meta.description, founder: founders.map((f) => ({ "@id": f["@id"] })), address: [{ "@type": "PostalAddress", addressLocality: "Amsterdam", addressCountry: "NL" }], areaServed: ["NL", "DE", "US", "EU"] };
+  const org = { "@type": "Organization", "@id": `${BASE}/#org`, name: site.meta.name, url: BASE, logo: `${BASE}/og/${lang}.png`, description: site.meta.description, founder: founders.map((f) => ({ "@id": f["@id"] })), address: [{ "@type": "PostalAddress", addressLocality: "Amsterdam", addressCountry: "NL" }], areaServed: ["NL", "DE", "US", "EU"] };
   const website = { "@type": "WebSite", "@id": `${BASE}/#website`, url: BASE, name: site.meta.name, publisher: { "@id": `${BASE}/#org` }, inLanguage: ["en", "nl", "de"] };
   const webpage: Record<string, unknown> = { "@type": "WebPage", "@id": pageUrl, url: pageUrl, name: meta.title, description: meta.description, inLanguage: lang, isPartOf: { "@id": `${BASE}/#website` }, about: { "@id": `${BASE}/#org` } };
   const graph: Record<string, unknown>[] = [org, website, webpage, ...founders];

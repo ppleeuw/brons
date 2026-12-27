@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { LOCALES, splitPath, type Lang } from "@/lib/i18n";
 import { getBronsSite, getSite } from "@/lib/content";
 import { IS_BRONS } from "@/lib/brand";
-import { BRONS_PATHS, bronsJsonLd, bronsMeta, renderBrons } from "@/components/brons/route";
+import { BRONS_NOINDEX, BRONS_PATHS, bronsJsonLd, bronsMeta, renderBrons } from "@/components/brons/route";
 import { BASE as BASE_PATH, SITE_URL } from "@/lib/base";
 import { FAQS } from "@/content/faqs";
 import { existsSync } from "fs";
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const og = existsSync(join(process.cwd(), "public/og", lang, key + ".png")) ? `${SITE_URL}/og/${lang}/${key}.png` : `${SITE_URL}/og/${lang}.png`;
   const locale = lang === "nl" ? "nl_NL" : lang === "de" ? "de_DE" : "en_US";
   return {
-    title: m.title, description: m.description, alternates: { canonical, languages }, icons: { icon: [{ url: `${BASE_PATH}/favicon.ico`, sizes: "32x32" }, { url: `${BASE_PATH}/icon.svg`, type: "image/svg+xml" }], apple: `${BASE_PATH}/apple-icon.png` },
+    title: m.title, description: m.description, ...(IS_BRONS && BRONS_NOINDEX.includes(path) ? { robots: { index: false, follow: true } } : {}), alternates: { canonical, languages }, icons: { icon: [{ url: `${BASE_PATH}/favicon.ico`, sizes: "32x32" }, { url: `${BASE_PATH}/icon.svg`, type: "image/svg+xml" }], apple: `${BASE_PATH}/apple-icon.png` },
     openGraph: { title: m.title, description: m.description, siteName: "Nekaf", locale, type: "website", images: [{ url: og, width: 1200, height: 630, alt: m.title }] },
     twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [og] },
   };

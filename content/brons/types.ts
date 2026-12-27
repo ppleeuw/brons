@@ -24,6 +24,24 @@ export type Visuals = {
 export type IconCard = { icon: string; title: string; text: string };
 export type Faq = { title: string; items: { q: string; a: string }[] };
 
+export type SignInPage = {
+  meta: { title: string; description: string };
+  title: string; lede: string; email: string; password: string; submit: string; working: string; forgot: string; error: string;
+  help: { text: string; link: Link };
+};
+export type ContactPage = {
+  nav: string;
+  meta: { title: string; description: string };
+  title: string; lede: string;
+  points: { icon: string; text: string }[];
+  demo: { text: string; link: Link };
+  form: {
+    title: string; name: string; company: string; email: string; phone: string; message: string; optional: string;
+    submit: string; sending: string; success: { title: string; text: string }; error: string;
+    privacy: { text: string; link: Link };
+  };
+};
+
 export type BronsSite = {
   lang: string;
   meta: Site["meta"];
@@ -51,4 +69,6 @@ export type BronsSite = {
   about: Site["about"];
   demo: Site["demo"];
   legal: Site["legal"];
+  signin: SignInPage;
+  contact: ContactPage;
 };

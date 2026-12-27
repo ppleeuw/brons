@@ -220,3 +220,27 @@ html[data-brand="brons"] .tiles-block::before{inset:auto 10% -50% 10% !important
 
 /* home hero on the workshop clips: the technician bubble reads as a spoken note */
 html[data-brand="brons"] #example{scroll-margin-top:24px}
+
+/* forms: sign-in card and contact form */
+.bw-auth{max-width:440px;margin:24px auto;background:#fff;border:1px solid var(--b-line);border-radius:20px;padding:36px 32px;box-shadow:0 30px 60px -40px rgba(87,84,255,.45)}
+.bw-auth-logo{color:var(--b-ink)}
+.bw-auth h1{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.03em;color:var(--b-ink);margin:22px 0 6px}
+.bw-form-lede{font-size:15px;line-height:1.5;color:var(--b-ink-2);margin:0 0 24px}
+.bw-form{display:flex;flex-direction:column;gap:16px}
+.bw-form-row{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:640px){.bw-form-row{grid-template-columns:1fr 1fr}}
+.bw-field{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4;font-weight:500;color:var(--b-ink)}
+.bw-field small{font-size:13px;font-weight:400;color:var(--b-muted)}
+.bw-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:400;color:var(--b-ink);background:#fff;border:1px solid #d4d4d8;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.bw-input:focus{border-color:var(--b-indigo);box-shadow:0 0 0 3px rgba(87,84,255,.18)}
+textarea.bw-input{min-height:150px;resize:vertical}
+.bw-submit{width:100%;justify-content:center;cursor:pointer}
+.bw-submit[disabled]{opacity:.65;cursor:default}
+.bw-alert{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;border-radius:12px;padding:12px 14px;margin:0}
+.bw-alert strong{font-size:16px;font-weight:500}
+.bw-alert-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.bw-alert-ok{background:#ecfdf3;border:1px solid #a7f3c8;color:#14532d;padding:20px}
+.bw-form-foot{display:flex;justify-content:flex-end;font-size:14px}
+.bw-form-note{font-size:14px;line-height:1.5;color:var(--b-ink-2);margin:0}
+.bw-form-foot a,.bw-form-note a{color:var(--b-indigo);text-decoration:underline;text-underline-offset:3px}
+.bw-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

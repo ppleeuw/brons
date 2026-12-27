@@ -3,6 +3,12 @@ import { BOOKING_BRAND, CALENDLY, EMAIL, LINKEDIN, PHOTOS, SIGN_IN, TEL, TEL_DIS
 import { BAY } from "./media";
 import { bronsLegal } from "./legal";
 import legal from "./legal-en";
+import { FORMS } from "./forms";
+import { CONTACT_LIVE } from "./contact";
+
+const forms = FORMS.en;
+/** The contact page is linked only once the form can deliver (content/brons/contact.ts). */
+const contactLinks = CONTACT_LIVE ? [{ label: forms.contact.nav, href: "/contact" }] : [];
 
 const bookDemo = { label: "Book a demo", href: "/demo" };
 const howItWorks = { label: "See how it works", href: "/product" };
@@ -31,13 +37,14 @@ const en: BronsSite = {
   },
   ui: {
     nav: {
-      product: "Product", specialties: "", customers: "", company: "Company", signIn: "Sign in", cta: bookDemo,
+      product: "Product", specialties: "", customers: "", company: "Company", signIn: "Sign in", signInHref: "/sign-in", cta: bookDemo,
       productOverview: { title: "", text: "", button: "" },
       productGroups: [], specialtyItems: [], companyItems: [],
       links: [
         { label: "How it works", href: "/product" },
         { label: "Warranty example", href: "/#example" },
         { label: "About", href: "/about" },
+        ...contactLinks,
       ],
       language: "Language", menu: "Menu", close: "Close",
     },
@@ -45,10 +52,11 @@ const en: BronsSite = {
       tagline: "The voice agent for the service bay. The technician talks, the warranty claim is written.",
       groups: [
         { title: "Product", items: [{ label: "How it works", href: "/product" }, { label: "Warranty example", href: "/#example" }, { label: "Book a demo", href: "/demo" }] },
-        { title: "Company", items: [{ label: "About", href: "/about" }, { label: "Safety & Compliance", href: "/safety-compliance" }, { label: "Sign in", href: SIGN_IN, external: true }] },
+        { title: "Company", items: [{ label: "About", href: "/about" }, { label: "Safety & Compliance", href: "/safety-compliance" }, ...contactLinks, { label: "Sign in", href: "/sign-in" }] },
       ],
       legal: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms & Conditions", href: "/terms" }, { label: "Cookie Policy", href: "/cookies" }],
       copyright: "© 2026 Brons",
+      social: false,
     },
     consent: { text: "We use one analytics tool (PostHog, hosted in the EU) to see which pages help visitors. It runs only if you agree. No advertising cookies.", accept: "Accept analytics", decline: "Decline", policy: "Cookie policy" },
     common: {
@@ -297,6 +305,8 @@ const en: BronsSite = {
   },
 
   legal: bronsLegal("en", legal),
+  signin: forms.signin,
+  contact: forms.contact,
 };
 
 export default en;

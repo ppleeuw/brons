@@ -68,6 +68,15 @@ The source, stylesheet and committed assets are Nekaf (green). Brons (blue) is d
   `components/brons/Visuals.tsx`. Their styles are the `bw-*` rules at the end of `app/styles/brons.css`, which is
   inlined for Brons only; new Brons components should use those or utility classes that existing components already use,
   because the stylesheet is not recompiled at build time.
+- Brons has two more pages. `/sign-in` is a placeholder for the product sign-in: there are no accounts on the site, the
+  form sends and stores nothing and always answers that no account was found (`components/brons/Forms.tsx`); the page is
+  marked noindex and is not in the sitemap. `/contact` is a contact form that posts to a form relay, which forwards the
+  message by e-mail. The recipient address is set at the relay and must not appear in this repository or on the site; the
+  page only carries the relay's public access key (`content/brons/contact.ts`). While that key is empty the contact page
+  is not exported and nothing links to it. Both forms keep their submit button disabled until the page scripts run, so
+  they never fall back to a plain browser submit. Copy for both pages: `content/brons/forms.ts`.
+- The Brons footer has no LinkedIn or e-mail icons (`ui.footer.social: false`), and "Sign in" opens `/sign-in`
+  (`ui.nav.signInHref`).
 - The Brons site shows no customer names, logos, quotes, stories or certification badges, and names one founder. The
   export removes the media that only the Nekaf pages use (customer logos, portraits, story photos, integration icons,
   badges, demo call recordings), and `public/llms-brons.txt` replaces `llms.txt`.

@@ -247,7 +247,7 @@ export default function Nav({ variant = "default", site, lang, path }: { variant
                       </li>
                     </ul>
                   )}
-                  <a className={"inline-flex cursor-pointer items-center rounded-full outline-hidden focus-button bg-surface-tertiary-100 text-primary hover:bg-surface-tertiary-50 hover:text-brand-primary h-14 gap-2 px-8 text-body-sm flex-row-reverse justify-center md:self-start" + (mobileSub ? " hidden" : "")} href={n.cta.href.startsWith("http") ? n.cta.href : "https://app.nekaf.ai"} rel="noopener noreferrer" target="_blank">
+                  <a className={"inline-flex cursor-pointer items-center rounded-full outline-hidden focus-button bg-surface-tertiary-100 text-primary hover:bg-surface-tertiary-50 hover:text-brand-primary h-14 gap-2 px-8 text-body-sm flex-row-reverse justify-center md:self-start" + (mobileSub ? " hidden" : "")} {...(n.signInHref ? { href: H(n.signInHref) } : { href: n.cta.href.startsWith("http") ? n.cta.href : "https://app.nekaf.ai", rel: "noopener noreferrer", target: "_blank" })}>
                     {n.signIn}
                   </a>
                 </div>
@@ -256,7 +256,7 @@ export default function Nav({ variant = "default", site, lang, path }: { variant
           </div>
           <ul className="hidden shrink-0 items-center gap-2 xl:flex">
             {langSwitch}
-            <li><a className={NAV_LINK} href="https://app.nekaf.ai" rel="noopener noreferrer" target="_blank">{n.signIn}</a></li>
+            <li><a className={NAV_LINK} {...(n.signInHref ? { href: H(n.signInHref) } : { href: "https://app.nekaf.ai", rel: "noopener noreferrer", target: "_blank" })}>{n.signIn}</a></li>
             <li className={transparent ? "theme-base" : undefined}><a className={ctaCls("md")} href={H(n.cta.href)} tabIndex={0}>{n.cta.label}</a></li>
           </ul>
         </div>

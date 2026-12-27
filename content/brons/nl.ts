@@ -3,6 +3,12 @@ import { BOOKING_BRAND, CALENDLY, EMAIL, LINKEDIN, PHOTOS, SIGN_IN, TEL, TEL_DIS
 import { BAY } from "./media";
 import { bronsLegal } from "./legal";
 import legal from "./legal-nl";
+import { FORMS } from "./forms";
+import { CONTACT_LIVE } from "./contact";
+
+const forms = FORMS.nl;
+/** The contact page is linked only once the form can deliver (content/brons/contact.ts). */
+const contactLinks = CONTACT_LIVE ? [{ label: forms.contact.nav, href: "/contact" }] : [];
 
 const bookDemo = { label: "Demo aanvragen", href: "/demo" };
 const howItWorks = { label: "Bekijk hoe het werkt", href: "/product" };
@@ -31,13 +37,14 @@ const nl: BronsSite = {
   },
   ui: {
     nav: {
-      product: "Product", specialties: "", customers: "", company: "Bedrijf", signIn: "Inloggen", cta: bookDemo,
+      product: "Product", specialties: "", customers: "", company: "Bedrijf", signIn: "Inloggen", signInHref: "/sign-in", cta: bookDemo,
       productOverview: { title: "", text: "", button: "" },
       productGroups: [], specialtyItems: [], companyItems: [],
       links: [
         { label: "Zo werkt het", href: "/product" },
         { label: "Garantievoorbeeld", href: "/#example" },
         { label: "Over ons", href: "/about" },
+        ...contactLinks,
       ],
       language: "Taal", menu: "Menu", close: "Sluiten",
     },
@@ -45,10 +52,11 @@ const nl: BronsSite = {
       tagline: "De voice agent voor de werkplaats. De monteur praat, de garantieclaim wordt geschreven.",
       groups: [
         { title: "Product", items: [{ label: "Zo werkt het", href: "/product" }, { label: "Garantievoorbeeld", href: "/#example" }, { label: "Demo aanvragen", href: "/demo" }] },
-        { title: "Bedrijf", items: [{ label: "Over ons", href: "/about" }, { label: "Veiligheid en compliance", href: "/safety-compliance" }, { label: "Inloggen", href: SIGN_IN, external: true }] },
+        { title: "Bedrijf", items: [{ label: "Over ons", href: "/about" }, { label: "Veiligheid en compliance", href: "/safety-compliance" }, ...contactLinks, { label: "Inloggen", href: "/sign-in" }] },
       ],
       legal: [{ label: "Privacybeleid", href: "/privacy" }, { label: "Algemene voorwaarden", href: "/terms" }, { label: "Cookiebeleid", href: "/cookies" }],
       copyright: "© 2026 Brons",
+      social: false,
     },
     consent: { text: "We gebruiken één analysetool (PostHog, gehost in de EU) om te zien welke pagina's bezoekers helpen. Die draait alleen als u akkoord gaat. Geen advertentiecookies.", accept: "Analyse accepteren", decline: "Weigeren", policy: "Cookiebeleid" },
     common: {
@@ -297,6 +305,8 @@ const nl: BronsSite = {
   },
 
   legal: bronsLegal("nl", legal),
+  signin: forms.signin,
+  contact: forms.contact,
 };
 
 export default nl;

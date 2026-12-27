@@ -3,6 +3,12 @@ import { BOOKING_BRAND, CALENDLY, EMAIL, LINKEDIN, PHOTOS, SIGN_IN, TEL, TEL_DIS
 import { BAY } from "./media";
 import { bronsLegal } from "./legal";
 import legal from "./legal-de";
+import { FORMS } from "./forms";
+import { CONTACT_LIVE } from "./contact";
+
+const forms = FORMS.de;
+/** The contact page is linked only once the form can deliver (content/brons/contact.ts). */
+const contactLinks = CONTACT_LIVE ? [{ label: forms.contact.nav, href: "/contact" }] : [];
 
 const bookDemo = { label: "Demo buchen", href: "/demo" };
 const howItWorks = { label: "So funktioniert es", href: "/product" };
@@ -31,13 +37,14 @@ const de: BronsSite = {
   },
   ui: {
     nav: {
-      product: "Produkt", specialties: "", customers: "", company: "Unternehmen", signIn: "Anmelden", cta: bookDemo,
+      product: "Produkt", specialties: "", customers: "", company: "Unternehmen", signIn: "Anmelden", signInHref: "/sign-in", cta: bookDemo,
       productOverview: { title: "", text: "", button: "" },
       productGroups: [], specialtyItems: [], companyItems: [],
       links: [
         { label: "So funktioniert es", href: "/product" },
         { label: "Garantiebeispiel", href: "/#example" },
         { label: "Über uns", href: "/about" },
+        ...contactLinks,
       ],
       language: "Sprache", menu: "Menü", close: "Schließen",
     },
@@ -45,10 +52,11 @@ const de: BronsSite = {
       tagline: "Der Sprachagent für die Werkstatt. Der Mechaniker spricht, der Garantieantrag entsteht.",
       groups: [
         { title: "Produkt", items: [{ label: "So funktioniert es", href: "/product" }, { label: "Garantiebeispiel", href: "/#example" }, { label: "Demo buchen", href: "/demo" }] },
-        { title: "Unternehmen", items: [{ label: "Über uns", href: "/about" }, { label: "Sicherheit und Compliance", href: "/safety-compliance" }, { label: "Anmelden", href: SIGN_IN, external: true }] },
+        { title: "Unternehmen", items: [{ label: "Über uns", href: "/about" }, { label: "Sicherheit und Compliance", href: "/safety-compliance" }, ...contactLinks, { label: "Anmelden", href: "/sign-in" }] },
       ],
       legal: [{ label: "Datenschutz", href: "/privacy" }, { label: "AGB", href: "/terms" }, { label: "Cookie-Richtlinie", href: "/cookies" }],
       copyright: "© 2026 Brons",
+      social: false,
     },
     consent: { text: "Wir nutzen ein Analysetool (PostHog, in der EU gehostet), um zu sehen, welche Seiten Besuchern helfen. Es läuft nur, wenn Sie zustimmen. Keine Werbe-Cookies.", accept: "Analysen akzeptieren", decline: "Ablehnen", policy: "Cookie-Richtlinie" },
     common: {
@@ -297,6 +305,8 @@ const de: BronsSite = {
   },
 
   legal: bronsLegal("de", legal),
+  signin: forms.signin,
+  contact: forms.contact,
 };
 
 export default de;
